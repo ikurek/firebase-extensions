@@ -1,5 +1,8 @@
 {
   "emulators": {
+    "auth": {
+      "port": 9099
+    },
     "functions": {
       "port": 5001
     },
@@ -9,6 +12,6 @@
     "singleProjectMode": true
   },
   "extensions": {
-    "greet-the-world": "../.."
+    "new-user-discord-message": "../.."
   }
 }

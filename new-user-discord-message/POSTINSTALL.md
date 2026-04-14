@@ -1,29 +1,22 @@
-<!-- 
-This file provides your users an overview of how to use your extension after they've installed it. All content is optional, but this is the recommended format. Your users will see the contents of this file in the Firebase console after they install the extension.
+# New User Discord Notification — Setup Complete
 
-Include instructions for using the extension and any important functional details. Also include **detailed descriptions** for any additional post-installation setup required by the user.
+The extension is installed and listening for new Firebase Auth users.
 
-Reference values for the extension instance using the ${param:PARAMETER_NAME} or ${function:VARIABLE_NAME} syntax.
-Learn more in the docs: https://firebase.google.com/docs/extensions/publishers/user-documentation#reference-in-postinstall
+# How messages look
 
-Learn more about writing a POSTINSTALL.md file in the docs:
-https://firebase.google.com/docs/extensions/publishers/user-documentation#writing-postinstall
--->
+When a new user registers, the following embed is posted to your Discord channel:
 
-# See it in action
+```
+👤 User abc123xyz just registered.
 
-You can test out this extension right away!
+Email          user@example.com
+Display Name   John Doe          Provider  google.com
 
-Visit the following URL:
-${function:greetTheWorld.url}
+footer: Firebase Authentication       timestamp: Apr 14 2026, 22:00
+```
 
-# Using the extension
+Messages are sent as **${param:WEBHOOK_USERNAME}** with the avatar at **${param:WEBHOOK_AVATAR_URL}**.
 
-When triggered by an HTTP request, this extension responds with the following specified greeting: "${param:GREETING} World from ${param:EXT_INSTANCE_ID}".
-
-To learn more about HTTP functions, visit the [functions documentation](https://firebase.google.com/docs/functions/http-events).
-
-<!-- We recommend keeping the following section to explain how to monitor extensions with Firebase -->
 # Monitoring
 
 As a best practice, you can [monitor the activity](https://firebase.google.com/docs/extensions/manage-installed-extensions#monitor) of your installed extension, including checks on its health, usage, and logs.

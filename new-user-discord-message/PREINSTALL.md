@@ -1,22 +1,39 @@
-<!-- 
-This file provides your users an overview of your extension. All content is optional, but this is the recommended format. Your users will see the contents of this file when they run the `firebase ext:info` command.
+# New User Discord Notification
 
-Include any important functional details as well as a brief description for any additional setup required by the user (both pre- and post-installation).
+Use this extension to automatically notify a Discord channel whenever a new user registers in your Firebase Authentication.
 
-Learn more about writing a PREINSTALL.md file in the docs:
-https://firebase.google.com/docs/extensions/publishers/user-documentation#writing-preinstall
--->
+## Before you begin
 
-Use this extension to send a friendly greeting.
+You'll need a Discord webhook URL:
 
-When triggered by an HTTP request, this extension responds with your specified friendly greeting.
+1. Open your Discord channel settings.
+2. Go to **Integrations > Webhooks**.
+3. Click **New Webhook**, select the target channel, and copy the webhook URL.
 
-<!-- We recommend keeping the following section to explain how billing for Firebase Extensions works -->
+## How it works
+
+When a new user is created in Firebase Authentication (via any sign-in method), this extension triggers a Cloud Function that posts a rich embed message to your Discord channel. The embed includes:
+
+- The new user's **UID**
+- **Email address**
+- **Display name**
+- **Sign-in provider** (e.g. `google.com`, `password`)
+- **Registration timestamp**
+
+## Configuration parameters
+
+| Parameter | Required | Default | Description |
+|---|---|---|---|
+| `DISCORD_WEBHOOK_URL` | ✅ | — | Webhook URL from your Discord server settings |
+| `WEBHOOK_USERNAME` | ✅ | `Firebase Auth` | Name shown as the message sender in Discord |
+| `WEBHOOK_AVATAR_URL` | ✅ | Firebase logo | Avatar image shown next to the message |
+| `EMBED_COLOR` | ✅ | `#FFC400` | Hex color for the embed's left accent bar |
+
 # Billing
 
-This extension uses other Firebase or Google Cloud Platform services which may have associated charges:
+This extension uses Firebase/Google Cloud services that may have associated charges:
 
-<!-- List all products the extension interacts with -->
 - Cloud Functions
+- Secret Manager (for the webhook URL)
 
-When you use Firebase Extensions, you're only charged for the underlying resources that you use. A paid-tier billing plan is only required if the extension uses a service that requires a paid-tier plan, for example calling to a Google Cloud Platform API or making outbound network requests to non-Google services. All Firebase services offer a free tier of usage. [Learn more about Firebase billing.](https://firebase.google.com/pricing)
+A paid-tier billing plan is required because this extension makes outbound network requests to Discord. [Learn more about Firebase billing.](https://firebase.google.com/pricing)
